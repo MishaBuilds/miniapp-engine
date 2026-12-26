@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Движок квиз-калькулятора сметы и онлайн-записи: пошаговый расчёт стоимости, диапазон цены и заявка. Работает как сайт и как MAX Mini App."
+    />
+    <meta name="theme-color" content="#f2ede4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Смета+ — квиз-калькулятор сметы и онлайн-запись</title>
+    <script>
+      // Тема применяется до первой отрисовки, чтобы не было вспышки светлого экрана.
+      try {
+        var savedTheme = localStorage.getItem('smeta-quiz:theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+          document.documentElement.style.colorScheme = savedTheme;
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-BDGSpprj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BE70oMfm.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
