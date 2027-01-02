@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Автосервис: калькулятор стоимости ремонта — Смета+</title>
+    <meta name="description" content="Рассчитайте стоимость ремонта и обслуживания авто: класс автомобиля, вид работ, количество колёс и срочность. Онлайн-калькулятор с разбивкой и печатной сметой." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://mishabuilds.github.io/miniapp-engine/calc/autoservice/" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Смета+" />
+    <meta property="og:title" content="Автосервис: калькулятор стоимости ремонта — Смета+" />
+    <meta property="og:description" content="Рассчитайте стоимость ремонта и обслуживания авто: класс автомобиля, вид работ, количество колёс и срочность. Онлайн-калькулятор с разбивкой и печатной сметой." />
+    <meta property="og:url" content="https://mishabuilds.github.io/miniapp-engine/calc/autoservice/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f2ede4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)" />
+    <script>try{var t=localStorage.getItem('smeta-quiz:theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}}catch(e){}</script>
+    <link rel="stylesheet" crossorigin href="../../assets/index-BBK55L4T.css">
+    <style>:root{--accent:#375a7f;--accent-strong:#375a7f;--accent-text:#375a7f;--accent-soft:#dce6f1;--accent-on:#ffffff;--accent-hover:#304f70;--accent-hover-on:#ffffff;--accent-focus:#375a7f}:root[data-theme="dark"]{--accent:#8fbce6;--accent-strong:#8fbce6;--accent-text:#8fbce6;--accent-soft:#18283a;--accent-on:#000000;--accent-hover:#9cc4e9;--accent-hover-on:#000000;--accent-focus:#8fbce6}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#8fbce6;--accent-strong:#8fbce6;--accent-text:#8fbce6;--accent-soft:#18283a;--accent-on:#000000;--accent-hover:#9cc4e9;--accent-hover-on:#000000;--accent-focus:#8fbce6}}
+.pseo-page{max-width:1120px;margin:0 auto;padding:0 1.25rem 2rem;overflow-wrap:anywhere}
+.pseo-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:1rem 0}
+.pseo-brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--text)}
+.pseo-brand span{color:var(--accent-strong)}
+.pseo-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}
+.pseo-nav a,.pseo-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;color:var(--muted);font-size:.9375rem;font-weight:600;text-decoration:none;border-radius:12px}
+.pseo-nav a:hover,.pseo-link:hover{color:var(--text);background:var(--surface-2)}
+.pseo-hero{padding:1.5rem 0 1rem}
+.pseo-kicker{margin:0;color:var(--accent-strong);font-size:.8125rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pseo-hero h1{margin:.75rem 0 0;font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,6.5vw,3.1rem);line-height:1.06;letter-spacing:-.03em}
+.pseo-lead{margin:1rem 0 0;max-width:760px;color:var(--muted);font-size:1.0625rem;line-height:1.6}
+.pseo-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.pseo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75rem 1.25rem;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:700;font-size:.9375rem;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer}
+.pseo-btn:hover{background:var(--surface-2)}
+.pseo-btn-primary{border-color:transparent;background:var(--accent);color:var(--accent-on)}
+.pseo-btn-primary:hover{background:var(--accent-hover);color:var(--accent-hover-on)}
+.pseo-facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.pseo-facts li{display:inline-flex;align-items:center;min-height:32px;padding:.35rem .75rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.8125rem;font-weight:600}
+.pseo-section{margin-top:2.5rem}
+.pseo-section h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.12;letter-spacing:-.02em}
+.pseo-section p{margin:.75rem 0 0;color:var(--muted);line-height:1.65}
+.pseo-section ul{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}
+.pseo-section ul li{position:relative;padding-left:1.25rem;line-height:1.55}
+.pseo-section ul li::before{content:"";position:absolute;left:0;top:.55em;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+.pseo-calc-shell{margin-top:1.25rem}
+.pseo-calc-shell #root{min-height:560px}
+.pseo-calc-shell .app{min-height:0;border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow-sm)}
+.pseo-table-wrap{margin-top:1rem;overflow-x:auto;border:1px solid var(--border);border-radius:20px;background:var(--surface);-webkit-overflow-scrolling:touch}
+.pseo-table{width:100%;min-width:520px;border-collapse:collapse;font-size:.9375rem}
+.pseo-table th,.pseo-table td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.pseo-table th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+.pseo-table tr:last-child td{border-bottom:0}
+.pseo-table td:last-child{white-space:nowrap;font-weight:700;text-align:right}
+.pseo-faq{display:grid;gap:.5rem;margin-top:1rem}
+.pseo-faq details{border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:0 1rem}
+.pseo-faq summary{display:flex;align-items:center;min-height:44px;padding:.6rem 0;font-weight:700;cursor:pointer;list-style-position:inside}
+.pseo-faq details p{margin:0 0 1rem;font-size:.9375rem}
+.pseo-cta{margin-top:2.5rem;padding:1.5rem;border:1px solid var(--border);border-radius:24px;background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.pseo-cta p{margin:.35rem 0 0;color:var(--muted)}
+.pseo-footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:.8125rem;line-height:1.6;display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between}
+.pseo-footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.pseo-page a:focus-visible,.pseo-page summary:focus-visible{outline:2px solid var(--accent-focus);outline-offset:2px}
+@media (min-width:640px){.pseo-page{padding:0 2rem 3rem}.pseo-hero{padding-top:2.5rem}}
+@media print{.pseo-top,.pseo-hero,.pseo-actions,.pseo-facts,.pseo-section,.pseo-cta,.pseo-footer{display:none!important}.pseo-calc-shell{margin:0}.pseo-calc-shell .app{border:0;border-radius:0;box-shadow:none}}</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"АвтоРитм","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://mishabuilds.github.io/miniapp-engine/calc/autoservice/","description":"Рассчитайте стоимость ремонта и обслуживания авто: класс автомобиля, вид работ, количество колёс и срочность. Онлайн-калькулятор с разбивкой и печатной сметой.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Учитываются ли запчасти в расчёте?","acceptedAnswer":{"@type":"Answer","text":"Нет, калькулятор оценивает работы и расходники. Стоимость деталей уточняется после диагностики автомобиля."}},{"@type":"Question","name":"Почему стоимость зависит от класса авто?","acceptedAnswer":{"@type":"Answer","text":"На разных классах отличаются трудоёмкость и стоимость расходников. Ставки задаются в конфиге и пересчитываются автоматически."}},{"@type":"Question","name":"Можно ли записаться сразу после расчёта?","acceptedAnswer":{"@type":"Answer","text":"Да, на экране результата выберите удобную дату и время из слотов, затем заполните имя и телефон."}},{"@type":"Question","name":"Цена окончательная?","acceptedAnswer":{"@type":"Answer","text":"Нет, это ориентир. Точная стоимость подтверждается мастером после диагностики автомобиля."}},{"@type":"Question","name":"Как сохранить расчёт в PDF?","acceptedAnswer":{"@type":"Answer","text":"На экране результата нажмите «Сохранить смету (PDF)» — откроется печатная форма A4. Её можно сохранить в PDF или распечатать."}}]}]}</script>
+  </head>
+  <body>
+    <div class="pseo-page">
+      <header class="pseo-top">
+        <a class="pseo-brand" href="../../">Смета<span>+</span></a>
+        <nav class="pseo-nav" aria-label="Навигация">
+          <a href="../../">Все шаблоны</a>
+          <a href="../../?editor=1">Собрать свой калькулятор</a>
+        </nav>
+      </header>
+      <main>
+        <section class="pseo-hero">
+          <p class="pseo-kicker">Автосервис · онлайн-расчёт</p>
+          <h1>Калькулятор стоимости ремонта автомобиля</h1>
+          <p class="pseo-lead">Рассчитайте стоимость ремонта и обслуживания авто: класс автомобиля, вид работ, количество колёс и срочность. Онлайн-калькулятор с разбивкой и печатной сметой.</p>
+          <div class="pseo-actions">
+            <a class="pseo-btn pseo-btn-primary" href="#calc">Рассчитать стоимость</a>
+            <a class="pseo-btn" href="../../?demo=autoservice&amp;pdf=1" data-pseo-pdf="true">Смета в PDF</a>
+            <a class="pseo-btn" href="../../?editor=1">Настроить под свой бизнес</a>
+          </div>
+          <ul class="pseo-facts"><li>Гарантия 6 месяцев</li><li>Смета до работ</li><li>Запись онлайн</li></ul>
+        </section>
+
+        <section class="pseo-section" id="calc" aria-labelledby="calc-title">
+          <h2 id="calc-title">Живой калькулятор: автосервис</h2>
+          <p>Ответьте на вопросы ниже — стоимость пересчитается сразу. На экране результата доступна печатная смета PDF (A4).</p>
+          <div class="pseo-calc-shell"><div id="root"></div></div>
+        </section>
+
+        <section class="pseo-section">
+          <h2>От чего зависит цена</h2>
+          <p>Итоговая стоимость складывается из объёма работ и выбранных опций. Вот основные факторы для ниши «Автосервис»:</p>
+          <ul><li>Класс автомобиля</li><li>Вид работ: ТО, диагностика, тормоза или шиномонтаж</li><li>Количество колёс для шиномонтажа и балансировки</li><li>Хранение шин, мойка, защита картера и срочность</li></ul>
+        </section>
+
+        <section class="pseo-section">
+          <h2>Ориентировочные ставки</h2>
+          <p>Базовые расценки из конфигурации калькулятора. Итог зависит от параметров, которые вы выберете в квизе.</p>
+          <div class="pseo-table-wrap">
+            <table class="pseo-table">
+              <thead><tr><th scope="col">Услуга или параметр</th><th scope="col">Ставка</th></tr></thead>
+              <tbody><tr><td>Приёмка, подъёмник и расходники</td><td>1 500 ₽</td></tr>
+<tr><td>Седан / кроссовер</td><td>600 ₽</td></tr>
+<tr><td>Бизнес / внедорожник</td><td>1 800 ₽</td></tr>
+<tr><td>Плановое ТО</td><td>6 500 ₽</td></tr>
+<tr><td>Компьютерная диагностика</td><td>2 500 ₽</td></tr>
+<tr><td>Тормозная система</td><td>4 500 ₽</td></tr>
+<tr><td>Шиномонтаж</td><td>700 ₽ / шт</td></tr>
+<tr><td>Балансировка колёс</td><td>350 ₽ / шт</td></tr>
+<tr><td>Сезонное хранение шин</td><td>5 000 ₽</td></tr>
+<tr><td>Экспресс-мойка</td><td>800 ₽</td></tr>
+<tr><td>Защита картера</td><td>1 200 ₽</td></tr>
+<tr><td>Срочно, вне очереди</td><td>+15% к сумме</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="pseo-section">
+          <h2>Частые вопросы</h2>
+          <div class="pseo-faq"><details><summary>Учитываются ли запчасти в расчёте?</summary><p>Нет, калькулятор оценивает работы и расходники. Стоимость деталей уточняется после диагностики автомобиля.</p></details>
+<details><summary>Почему стоимость зависит от класса авто?</summary><p>На разных классах отличаются трудоёмкость и стоимость расходников. Ставки задаются в конфиге и пересчитываются автоматически.</p></details>
+<details><summary>Можно ли записаться сразу после расчёта?</summary><p>Да, на экране результата выберите удобную дату и время из слотов, затем заполните имя и телефон.</p></details>
+<details><summary>Цена окончательная?</summary><p>Нет, это ориентир. Точная стоимость подтверждается мастером после диагностики автомобиля.</p></details>
+<details><summary>Как сохранить расчёт в PDF?</summary><p>На экране результата нажмите «Сохранить смету (PDF)» — откроется печатная форма A4. Её можно сохранить в PDF или распечатать.</p></details></div>
+        </section>
+
+        <section class="pseo-cta" aria-label="Настроить калькулятор">
+          <div>
+            <strong>Нужен такой калькулятор для своего бизнеса?</strong>
+            <p>Замените цены, тексты и контакты в визуальном редакторе — получите ссылку на готовое демо.</p>
+          </div>
+          <a class="pseo-btn pseo-btn-primary" href="../../?editor=1">Настроить под свой бизнес</a>
+        </section>
+      </main>
+      <footer class="pseo-footer">
+        <span>Смета+ · демо-движок квиз-калькулятора. Расчёт ориентировочный.</span>
+        <a href="../../">Все шаблоны</a>
+      </footer>
+    </div>
+    <script type="module" crossorigin src="../../assets/index-oHcNzJs-.js"></script>
+  </body>
+</html>
